@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Paths — a movie collaboration graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="marquee-strip" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark">&#9670;</span>
+      <span class="brand-name">REEL&nbsp;PATHS</span>
+    </div>
+    <p class="brand-tag">a graph of who has worked with whom</p>
+  </div>
+</header>
+
+<nav class="tabs wrap" role="tablist" aria-label="Sections">
+  <button class="tab-btn is-active" data-tab="search" role="tab" aria-selected="true">Search</button>
+  <button class="tab-btn" data-tab="pathfinder" role="tab" aria-selected="false">Path Finder</button>
+  <button class="tab-btn" data-tab="leaderboard" role="tab" aria-selected="false">Most Connected</button>
+</nav>
+
+<div id="db-banner" class="db-banner hidden" role="alert">
+  Can't reach the graph database right now. Check that CognoDB is running and the connection
+  environment variables are set — see the README.
+</div>
+
+<main class="wrap">
+
+  <!-- SEARCH TAB -->
+  <section id="tab-search" class="tab-panel is-active">
+    <div class="hero">
+      <h1 class="hero-title">Trace the paths<br>through cinema.</h1>
+      <p class="hero-sub">Every actor here is a node. Every shared film is the line between them. Search a name to start pulling the thread.</p>
+      <div class="search-row">
+        <input id="actor-search-input" type="text" placeholder="Search for an actor&hellip;" autocomplete="off">
+      </div>
+      <div class="hero-signature" aria-hidden="true">
+        <svg viewBox="0 0 640 90" class="path-signature">
+          <line x1="30" y1="45" x2="180" y2="45" class="sig-line"/>
+          <line x1="180" y1="45" x2="330" y2="45" class="sig-line"/>
+          <line x1="330" y1="45" x2="480" y2="45" class="sig-line"/>
+          <line x1="480" y1="45" x2="610" y2="45" class="sig-line"/>
+          <circle cx="30" cy="45" r="10" class="sig-node"/>
+          <circle cx="180" cy="45" r="7" class="sig-node sig-node-dim"/>
+          <circle cx="330" cy="45" r="10" class="sig-node"/>
+          <circle cx="480" cy="45" r="7" class="sig-node sig-node-dim"/>
+          <circle cx="610" cy="45" r="10" class="sig-node"/>
+          <text x="105" y="30" class="sig-label">Glass Horizon</text>
+          <text x="255" y="30" class="sig-label">Echo Chamber</text>
+          <text x="405" y="30" class="sig-label">Small Hours</text>
+          <text x="545" y="30" class="sig-label">Comet Season</text>
+        </svg>
+      </div>
+    </div>
+
+    <div id="search-results" class="results-grid" aria-live="polite"></div>
+
+    <div id="actor-detail" class="actor-detail hidden"></div>
+  </section>
+
+  <!-- PATH FINDER TAB -->
+  <section id="tab-pathfinder" class="tab-panel">
+    <h1 class="section-title">Find the shortest path</h1>
+    <p class="section-sub">Two actors, however far apart in the graph — this traces the shortest chain of shared films between them.</p>
+
+    <form id="path-form" class="path-form">
+      <div class="field">
+        <label for="path-from">From</label>
+        <input id="path-from" list="actor-list-from" type="text" placeholder="e.g. Tomas Novak" required>
+      </div>
+      <span class="path-arrow" aria-hidden="true">&#8594;</span>
+      <div class="field">
+        <label for="path-to">To</label>
+        <input id="path-to" list="actor-list-to" type="text" placeholder="e.g. Amara Diallo" required>
+      </div>
+      <datalist id="actor-list-from"></datalist>
+      <datalist id="actor-list-to"></datalist>
+      <button type="submit" class="btn-primary">Find path</button>
+    </form>
+
+    <div id="path-result" aria-live="polite"></div>
+  </section>
+
+  <!-- LEADERBOARD TAB -->
+  <section id="tab-leaderboard" class="tab-panel">
+    <h1 class="section-title">Most connected actors</h1>
+    <p class="section-sub">Ranked by number of distinct co-stars across the whole graph &mdash; the hubs everyone else is a few hops from.</p>
+    <div id="leaderboard-list" aria-live="polite"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <p>Built on CognoDB &middot; a fictional dataset of films, actors and directors for demonstration.</p>
+</footer>
+
+<template id="tpl-actor-card">
+  <button class="actor-card" type="button">
+    <span class="actor-card-name"></span>
+    <span class="actor-card-meta"></span>
+  </button>
+</template>
+
+<script src="js/app.js"></script>
+</body>
+</html>
